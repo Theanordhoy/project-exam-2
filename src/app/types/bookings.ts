@@ -1,3 +1,5 @@
+import type { Venue } from "@/app/types/venues";
+
 export interface Booking {
   id: string;
   dateFrom: string;
@@ -5,6 +7,7 @@ export interface Booking {
   guests: number;
   created: string;
   updated: string;
+  venue?: Venue;
 }
 
 export interface BookingRequest {
