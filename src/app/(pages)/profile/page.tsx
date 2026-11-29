@@ -2,6 +2,7 @@ import { getProfile, getAccessToken } from "@/app/lib/session";
 import { redirect } from "next/navigation";
 import { fetchProfile } from "@/app/lib/profiles";
 import { BookingCard } from "@/app/components/features/BookingCard";
+import { UpdateAvatar } from "@/app/components/features/UpdateAvatar";
 
 export default async function Profile() {
   const profile = await getProfile();
@@ -27,7 +28,22 @@ export default async function Profile() {
 
   return (
     <div>
-      <h1>{profile.name}</h1>
+      <div className="relative">
+        <img
+          src={apiProfile.banner.url}
+          alt={apiProfile.banner.alt || profile.name}
+          className="rounded-lg w-full h-66.75 object-cover"
+        />
+        <img
+          src={apiProfile.avatar.url}
+          alt={apiProfile.avatar.alt || profile.name}
+          className="absolute -bottom-10 sm:-bottom-14 left-5 rounded-full w-20 h-20 sm:w-30 sm:h-30 object-cover"
+        />
+      </div>
+      <div className="flex justify-between mt-15 sm:mt-20 mx-5">
+        <h1 className="text-2xl font-semibold text-primary">{profile.name}</h1>
+        <UpdateAvatar />
+      </div>
       {!profile.venueManager && (
         <section>
           <h2>Upcoming bookings</h2>

@@ -24,3 +24,27 @@ export async function fetchProfile(
   const profile = result.data;
   return profile;
 }
+
+export async function updateAvatar(
+  name: string,
+  avatar: Profile["avatar"],
+  accessToken: string,
+  apiKey: string
+): Promise<Profile> {
+  const response = await fetch(
+    `${BASE_URL}/holidaze/profiles/${encodeURIComponent(name)}`,
+    {
+      method: "PUT",
+      headers: getHeaders(accessToken, apiKey),
+      body: JSON.stringify({ avatar: avatar }),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to update avatar");
+  }
+
+  const result: ProfileResponse = await response.json();
+  const profile = result.data;
+  return profile;
+}
