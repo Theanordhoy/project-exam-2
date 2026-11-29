@@ -45,13 +45,13 @@ export function UpdateAvatar() {
         type="button"
         onClick={handleToggle}
         aria-expanded={isOpen}
-        className="border border-primary bg-sage rounded-lg py-1 px-3 self-end cursor-pointer"
+        className="border border-primary bg-white rounded-lg py-1 px-3 self-end cursor-pointer shadow-md hover:bg-sage"
       >
         {isOpen ? "Cancel" : "Edit avatar"}
       </button>
       <form
         onSubmit={handleSubmit}
-        className={`gap-2  ${isOpen ? "flex" : "hidden"}`}
+        className={`gap-2 ${isOpen ? "flex" : "hidden"}`}
       >
         <div className="flex flex-col">
           <label htmlFor="avatar" className="sr-only">
@@ -64,7 +64,7 @@ export function UpdateAvatar() {
             value={avatarUrl}
             onChange={(e) => setAvatarUrl(e.target.value)}
             required
-            className="border border-primary rounded-lg p-2  focus:outline-primary"
+            className="border bg-white border-primary rounded-lg p-2 focus:outline-primary shadow-md"
           />
         </div>
         <button

@@ -17,7 +17,7 @@ export function BookingCard({ booking }: BookingCardProps) {
   return (
     <Link
       href={`/venues/${booking.venue?.id}`}
-      className="flex items-center bg-white gap-2 p-2"
+      className="flex items-center border border-border rounded-lg shadow-md bg-white gap-2 p-2"
     >
       <div>
         {src ? (

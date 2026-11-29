@@ -37,16 +37,16 @@ export default async function Profile() {
         <img
           src={apiProfile.avatar.url}
           alt={apiProfile.avatar.alt || profile.name}
-          className="absolute -bottom-10 sm:-bottom-14 left-5 rounded-full w-20 h-20 sm:w-30 sm:h-30 object-cover"
+          className="absolute -bottom-10 sm:-bottom-14 lg:-bottom-18 left-5 lg:left-20 rounded-full w-20 h-20 sm:w-30 sm:h-30 lg:h-40 lg:w-40 object-cover border-2 border-primary"
         />
       </div>
-      <div className="flex justify-between mt-15 sm:mt-20 mx-5">
+      <div className="flex justify-between mt-15 sm:mt-20 lg:mt-25 mx-auto px-5 max-w-4xl border-b border-border pb-2">
         <h1 className="text-2xl font-semibold text-primary">{profile.name}</h1>
         <UpdateAvatar />
       </div>
       {!profile.venueManager && (
-        <section>
-          <h2>Upcoming bookings</h2>
+        <section className="max-w-3xl mx-auto rounded-lg p-4 my-6">
+          <h2 className="font-semibold text-lg mb-2">Upcoming bookings</h2>
           <div className="flex flex-col gap-2">
             {upcomingBookings.length === 0 ? (
               <p>No upcoming bookings</p>
