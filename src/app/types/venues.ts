@@ -25,8 +25,8 @@ export interface Venue {
     zip: string | null;
     country: string | null;
     continent: string | null;
-    lat: number;
-    lng: number;
+    lat: number | null;
+    lng: number | null;
   };
   bookings?: Booking[];
 }
