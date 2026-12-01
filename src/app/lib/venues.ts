@@ -1,5 +1,11 @@
 import { BASE_URL } from "@/app/lib/config";
-import type { Venue, VenuesResponse, VenueResponse } from "@/app/types/venues";
+import type {
+  Venue,
+  VenuesResponse,
+  VenueResponse,
+  CreateVenueRequest,
+} from "@/app/types/venues";
+import { getHeaders } from "@/app/lib/api";
 
 export async function fetchVenues(): Promise<Venue[]> {
   const response = await fetch(`${BASE_URL}/holidaze/venues`);
@@ -42,4 +48,24 @@ export async function fetchVenueById(id: string): Promise<Venue> {
   const venue = result.data;
 
   return venue;
+}
+
+export async function createVenue(
+  venue: CreateVenueRequest,
+  accessToken: string,
+  apiKey: string
+): Promise<Venue> {
+  const response = await fetch(`${BASE_URL}/holidaze/venues`, {
+    method: "POST",
+    headers: getHeaders(accessToken, apiKey),
+    body: JSON.stringify(venue),
+  });
+
+  const json = await response.json().catch(() => null);
+
+  if (!response.ok || !json) {
+    throw new Error(json?.errors?.[0]?.message ?? "Could not create venue");
+  }
+
+  return json.data;
 }

@@ -38,3 +38,24 @@ export interface VenuesResponse {
 export interface VenueResponse {
   data: Venue;
 }
+
+export interface CreateVenueRequest {
+  name: string;
+  description: string;
+  media?: {
+    url: string;
+    alt: string;
+  }[];
+  price: number;
+  maxGuests: number;
+  meta?: {
+    wifi: boolean;
+    parking: boolean;
+    breakfast: boolean;
+    pets: boolean;
+  };
+  location?: {
+    city: string;
+    country: string;
+  };
+}
