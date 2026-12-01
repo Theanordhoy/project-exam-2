@@ -3,8 +3,10 @@ import { redirect } from "next/navigation";
 import { fetchProfile } from "@/app/lib/profiles";
 import { BookingCard } from "@/app/components/features/BookingCard";
 import { UpdateAvatar } from "@/app/components/features/UpdateAvatar";
+import Link from "next/link";
+import { ManagedVenue } from "@/app/components/features/ManagedVenue";
 
-export default async function Profile() {
+export default async function ProfilePage() {
   const profile = await getProfile();
   const accessToken = await getAccessToken();
   const apiKey = process.env.API_KEY;
@@ -25,6 +27,8 @@ export default async function Profile() {
     .sort(
       (a, b) => new Date(a.dateFrom).getTime() - new Date(b.dateFrom).getTime()
     );
+
+  const allVenues = apiProfile.venues ?? [];
 
   return (
     <div>
@@ -53,6 +57,28 @@ export default async function Profile() {
             ) : (
               upcomingBookings.map((booking) => (
                 <BookingCard key={booking.id} booking={booking} />
+              ))
+            )}
+          </div>
+        </section>
+      )}
+      {profile.venueManager && (
+        <section className="max-w-3xl mx-auto rounded-lg p-4 my-6">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="font-semibold text-lg">My venues</h2>
+            <Link
+              href="/venues/create"
+              className="bg-primary text-white rounded-lg py-1.5 px-3 cursor-pointer shadow-md hover:bg-primary-hover"
+            >
+              Create venue
+            </Link>
+          </div>
+          <div className="flex flex-col gap-2">
+            {allVenues.length === 0 ? (
+              <p>No venues created yet.</p>
+            ) : (
+              allVenues.map((venue) => (
+                <ManagedVenue key={venue.id} venue={venue} />
               ))
             )}
           </div>
