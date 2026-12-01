@@ -69,3 +69,22 @@ export async function createVenue(
 
   return json.data;
 }
+
+export async function deleteVenue(
+  id: string,
+  accessToken: string,
+  apiKey: string
+): Promise<void> {
+  const response = await fetch(
+    `${BASE_URL}/holidaze/venues/${encodeURIComponent(id)}`,
+    {
+      method: "DELETE",
+      headers: getHeaders(accessToken, apiKey),
+    }
+  );
+
+  if (!response.ok) {
+    const json = await response.json().catch(() => null);
+    throw new Error(json?.errors?.[0]?.message ?? "Could not delete venue");
+  }
+}

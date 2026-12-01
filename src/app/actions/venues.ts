@@ -1,6 +1,6 @@
 "use server";
 
-import { createVenue } from "@/app/lib/venues";
+import { createVenue, deleteVenue } from "@/app/lib/venues";
 import type { CreateVenueRequest } from "@/app/types/venues";
 import { getProfile, getAccessToken } from "@/app/lib/session";
 import { redirect } from "next/navigation";
@@ -33,4 +33,31 @@ export async function creatingVenue(venue: CreateVenueRequest) {
     };
   }
   redirect(`/venues/${venueId}`);
+}
+
+export async function deletingVenue(id: string) {
+  const profile = await getProfile();
+  const accessToken = await getAccessToken();
+  const apiKey = process.env.API_KEY;
+
+  if (!profile) {
+    return { error: "Log in as a Venue Manager to delete venue" };
+  }
+  if (!profile.venueManager) {
+    return { error: "Create a Venue Manager account to delete venue" };
+  }
+  if (!accessToken || !apiKey) {
+    return { error: "Something went wrong, try to log in again" };
+  }
+
+  try {
+    await deleteVenue(id, accessToken, apiKey);
+    revalidatePath("/");
+    revalidatePath("/profile");
+    return { success: true };
+  } catch (error) {
+    return {
+      error: error instanceof Error ? error.message : "Failed to delete venue",
+    };
+  }
 }
