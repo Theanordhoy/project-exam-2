@@ -88,3 +88,27 @@ export async function deleteVenue(
     throw new Error(json?.errors?.[0]?.message ?? "Could not delete venue");
   }
 }
+
+export async function updateVenue(
+  id: string,
+  venue: CreateVenueRequest,
+  accessToken: string,
+  apiKey: string
+): Promise<Venue> {
+  const response = await fetch(
+    `${BASE_URL}/holidaze/venues/${encodeURIComponent(id)}`,
+    {
+      method: "PUT",
+      headers: getHeaders(accessToken, apiKey),
+      body: JSON.stringify(venue),
+    }
+  );
+
+  const json = await response.json().catch(() => null);
+
+  if (!response.ok || !json) {
+    throw new Error(json?.errors?.[0]?.message ?? "Could not update venue");
+  }
+
+  return json.data;
+}
