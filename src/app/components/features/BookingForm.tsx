@@ -106,7 +106,7 @@ export function BookingForm({
           {formError && (
             <p
               role="alert"
-              className="rounded-md px-3 py-2 text-sm text-error-text bg-white border border:error-text"
+              className="rounded-md px-3 py-2 text-sm text-error-text bg-white border border-error-text"
             >
               {formError}
             </p>
@@ -114,7 +114,7 @@ export function BookingForm({
           {successMessage && (
             <p
               role="status"
-              className="rounded-md px-3 py-2 text-sm text-success-text bg-white border border:success-text"
+              className="rounded-md px-3 py-2 text-sm text-success-text bg-white border border-success-text"
             >
               {successMessage}
             </p>

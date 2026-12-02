@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Venue } from "@/app/types/venues";
 import { ImageOff } from "lucide-react";
+import { DeleteVenueButton } from "@/app/components/features/DeleteVenueButton";
 
 type ManagedVenueProps = {
   venue: Venue;
@@ -32,12 +33,7 @@ export function ManagedVenue({ venue }: ManagedVenueProps) {
         >
           Edit <span className="sr-only">{venue.name}</span>
         </Link>
-        <button
-          type="button"
-          className="bg-error-bg border border-error-text rounded-lg px-4 hover:bg-error-text hover:text-white cursor-pointer"
-        >
-          Delete <span className="sr-only">{venue.name}</span>
-        </button>
+        <DeleteVenueButton venue={venue} />
       </div>
     </article>
   );
