@@ -80,7 +80,7 @@ export function UpdateAvatar() {
         {formError && (
           <p
             role="alert"
-            className="rounded-md px-3 py-2 text-sm text-error-text bg-error-bg border border:error-text"
+            className="rounded-md px-3 py-2 text-sm text-error-text bg-error-bg border border-error-text"
           >
             {formError}
           </p>
@@ -88,7 +88,7 @@ export function UpdateAvatar() {
         {successMessage && (
           <p
             role="status"
-            className="rounded-md px-3 py-2 text-sm text-success-text bg-success-bg border border:success-text"
+            className="rounded-md px-3 py-2 text-sm text-success-text bg-success-bg border border-success-text"
           >
             {successMessage}
           </p>

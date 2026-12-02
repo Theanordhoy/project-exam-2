@@ -38,8 +38,8 @@ export default async function ProfilePage() {
       <div className="relative">
         <img
           src={apiProfile.banner.url}
-          alt={apiProfile.banner.alt || profile.name}
-          className="rounded-lg w-full h-66.75 object-cover"
+          alt=""
+          className="w-full h-66.75 object-cover"
         />
         <img
           src={apiProfile.avatar.url}

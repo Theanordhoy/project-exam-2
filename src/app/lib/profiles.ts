@@ -9,9 +9,7 @@ export async function fetchProfile(
   apiKey: string
 ): Promise<Profile> {
   const response = await fetch(
-    `${BASE_URL}/holidaze/profiles/${encodeURIComponent(
-      name
-    )}?_bookings=true&_venues=true`,
+    `${BASE_URL}/holidaze/profiles/${encodeURIComponent(name)}?_bookings=true`,
     {
       headers: getHeaders(accessToken, apiKey),
     }
