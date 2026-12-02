@@ -37,7 +37,9 @@ export async function searchVenues(query: string): Promise<Venue[]> {
 
 export async function fetchVenueById(id: string): Promise<Venue> {
   const response = await fetch(
-    `${BASE_URL}/holidaze/venues/${encodeURIComponent(id)}?_bookings=true`
+    `${BASE_URL}/holidaze/venues/${encodeURIComponent(
+      id
+    )}?_bookings=true&_owner=true`
   );
 
   if (!response.ok) {

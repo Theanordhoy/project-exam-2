@@ -29,6 +29,9 @@ export interface Venue {
     lng: number | null;
   };
   bookings?: Booking[];
+  owner?: {
+    name: string;
+  };
 }
 
 export interface VenuesResponse {

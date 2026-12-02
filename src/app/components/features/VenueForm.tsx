@@ -1,21 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { creatingVenue } from "@/app/actions/venues";
+import { creatingVenue, updatingVenue } from "@/app/actions/venues";
+import type { Venue } from "@/app/types/venues";
 
-export function VenueForm() {
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [price, setPrice] = useState(1);
-  const [maxGuests, setMaxGuests] = useState(1);
-  const [imageUrl, setImageUrl] = useState("");
-  const [imageAlt, setImageAlt] = useState("");
-  const [wifi, setWifi] = useState(false);
-  const [parking, setParking] = useState(false);
-  const [breakfast, setBreakfast] = useState(false);
-  const [pets, setPets] = useState(false);
-  const [city, setCity] = useState("");
-  const [country, setCountry] = useState("");
+type UpdateVenueProp = {
+  venue?: Venue;
+};
+
+export function VenueForm({ venue }: UpdateVenueProp) {
+  const [name, setName] = useState(venue?.name ?? "");
+  const [description, setDescription] = useState(venue?.description ?? "");
+  const [price, setPrice] = useState(venue?.price ?? 1);
+  const [maxGuests, setMaxGuests] = useState(venue?.maxGuests ?? 1);
+  const [imageUrl, setImageUrl] = useState(venue?.media[0]?.url ?? "");
+  const [imageAlt, setImageAlt] = useState(venue?.media[0]?.alt ?? "");
+  const [wifi, setWifi] = useState(venue?.meta.wifi ?? false);
+  const [parking, setParking] = useState(venue?.meta.parking ?? false);
+  const [breakfast, setBreakfast] = useState(venue?.meta.breakfast ?? false);
+  const [pets, setPets] = useState(venue?.meta.pets ?? false);
+  const [city, setCity] = useState(venue?.location.city ?? "");
+  const [country, setCountry] = useState(venue?.location.country ?? "");
   const [formError, setFormError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -28,7 +33,7 @@ export function VenueForm() {
 
     const media = imageUrl ? [{ url: imageUrl, alt: imageAlt || name }] : [];
 
-    const result = await creatingVenue({
+    const venueData = {
       name,
       description,
       price,
@@ -36,13 +41,21 @@ export function VenueForm() {
       media,
       meta: { wifi, parking, breakfast, pets },
       location: { city, country },
-    });
+    };
+
+    const result = venue
+      ? await updatingVenue(venue.id, venueData)
+      : await creatingVenue(venueData);
 
     if (result?.error) {
       setFormError(result.error);
     }
     setIsLoading(false);
   }
+
+  const buttonText = venue ? "Save changes" : "Create venue";
+  const loadingButtonText = venue ? "Saving changes" : "Creating venue";
+
   return (
     <form onSubmit={handleSubmit}>
       <div className="flex flex-col gap-4 w-full">
@@ -201,7 +214,7 @@ export function VenueForm() {
         {formError && (
           <p
             role="alert"
-            className="rounded-md px-3 py-2 text-sm text-error-text bg-error-bg border border:error-text"
+            className="rounded-md px-3 py-2 text-sm text-error-text bg-error-bg border border-error-text"
           >
             {formError}
           </p>
@@ -212,7 +225,7 @@ export function VenueForm() {
           aria-busy={isLoading}
           className="cursor-pointer bg-primary text-white text-lg font-semibold p-2 mt-2 rounded-lg shadow-md hover:bg-primary-hover"
         >
-          {isLoading ? "Creating venue" : "Create venue"}
+          {isLoading ? loadingButtonText : buttonText}
         </button>
       </div>
     </form>
