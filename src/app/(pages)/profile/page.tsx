@@ -5,6 +5,7 @@ import { BookingCard } from "@/app/components/features/BookingCard";
 import { UpdateAvatar } from "@/app/components/features/UpdateAvatar";
 import Link from "next/link";
 import { ManagedVenue } from "@/app/components/features/ManagedVenue";
+import { fetchVenuesByProfile } from "@/app/lib/profiles";
 
 export default async function ProfilePage() {
   const profile = await getProfile();
@@ -28,7 +29,9 @@ export default async function ProfilePage() {
       (a, b) => new Date(a.dateFrom).getTime() - new Date(b.dateFrom).getTime()
     );
 
-  const allVenues = apiProfile.venues ?? [];
+  const allVenues = profile.venueManager
+    ? await fetchVenuesByProfile(profile.name, accessToken, apiKey)
+    : [];
 
   return (
     <div>
