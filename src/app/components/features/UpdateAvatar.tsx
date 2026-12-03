@@ -51,9 +51,9 @@ export function UpdateAvatar() {
       </button>
       <form
         onSubmit={handleSubmit}
-        className={`gap-2 ${isOpen ? "flex" : "hidden"}`}
+        className={`gap-2 flex-col sm:flex-row ${isOpen ? "flex " : "hidden"}`}
       >
-        <div className="flex flex-col">
+        <div>
           <label htmlFor="avatar" className="sr-only">
             Enter avatar url
           </label>
