@@ -26,7 +26,7 @@ export default async function Venues({ searchParams }: Props) {
         </div>
       </section>
       {filteredVenues.length === 0 ? (
-        <p>No venues</p>
+        <p className="text-center font-semibold text-lg mt-6">No venues</p>
       ) : (
         <div className="flex flex-wrap gap-8 px-4 justify-center pt-10">
           {filteredVenues.map((venue) => (

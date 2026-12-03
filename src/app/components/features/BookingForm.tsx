@@ -62,7 +62,7 @@ export function BookingForm({
       onSubmit={handleSubmit}
       className="bg-sage rounded-lg py-2 sm:p-4 max-w-sm shadow-md"
     >
-      <div className="mx-auto w-fit ">
+      <div className="mx-auto w-fit">
         <h2 className="text-primary font-sans text-xl font-semibold mb-1">
           Book this venue
         </h2>
@@ -76,7 +76,7 @@ export function BookingForm({
       {!isLoggedIn && (
         <Link
           href="/login"
-          className="flex justify-center cursor-pointer bg-primary text-white text-lg font-semibold p-2 rounded-lg shadow-md hover:bg-primary-hover my-4"
+          className="flex justify-center cursor-pointer bg-primary text-white text-lg font-semibold p-2 mx-4 rounded-lg shadow-md hover:bg-primary-hover my-4"
         >
           Log in to book
         </Link>
@@ -88,8 +88,8 @@ export function BookingForm({
         </p>
       )}
       {isLoggedIn && !isVenueManager && (
-        <div className="flex flex-col gap-3 my-4">
-          <div className="flex items-center gap-2 border rounded-lg px-2 bg-white shadow-md">
+        <div className="flex flex-col gap-3 my-4 px-2">
+          <div className="flex items-center gap-2 border rounded-lg px-4 bg-white shadow-md">
             <label htmlFor="guests" className="shrink-0">
               Enter guests
             </label>

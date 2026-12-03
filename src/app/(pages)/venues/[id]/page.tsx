@@ -47,7 +47,7 @@ export default async function SingleVenue({ params }: Props) {
             </p>
           </div>
         </div>
-        <div className="md:flex md:gap-4">
+        <div className="md:flex md:gap-4 md:justify-between">
           <div>
             <div className="flex flex-col gap-1 my-4">
               <h2 className="text-xl font-sans font-semibold">Description</h2>
