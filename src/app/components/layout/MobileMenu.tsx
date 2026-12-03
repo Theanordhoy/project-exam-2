@@ -11,6 +11,11 @@ type Props = {
 
 export function MobileMenu({ isLoggedIn }: Props) {
   const [isOpen, setIsOpen] = useState(false);
+
+  function handleLogout() {
+    setIsOpen(false);
+    logout();
+  }
   return (
     <div className="sm:hidden">
       <button
@@ -46,15 +51,13 @@ export function MobileMenu({ isLoggedIn }: Props) {
                 Login
               </Link>
             ) : (
-              <form action={logout}>
-                <button
-                  type="submit"
-                  onClick={() => setIsOpen(false)}
-                  className="cursor-pointer"
-                >
-                  Log out
-                </button>
-              </form>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="cursor-pointer"
+              >
+                Log out
+              </button>
             )}
           </li>
         </ul>

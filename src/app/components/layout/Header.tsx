@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getProfile } from "@/app/lib/session";
-import { logout } from "@/app/actions/auth";
 import { MobileMenu } from "@/app/components/layout/MobileMenu";
+import { LogoutButton } from "@/app/components/features/LogoutButton";
 
 export async function Header() {
   const profile = await getProfile();
@@ -36,14 +36,7 @@ export async function Header() {
                 Login
               </Link>
             ) : (
-              <form action={logout}>
-                <button
-                  type="submit"
-                  className="cursor-pointer hover:text-accent-hover"
-                >
-                  Log out
-                </button>
-              </form>
+              <LogoutButton />
             )}
           </li>
         </ul>
