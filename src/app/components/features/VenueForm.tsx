@@ -70,6 +70,7 @@ export function VenueForm({ venue }: UpdateVenueProp) {
             onChange={(e) => setName(e.target.value)}
             required
             className="rounded-lg w-full bg-white border border-border p-2 focus:border-primary focus:outline-none shadow-md"
+            autoComplete="off"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -153,6 +154,7 @@ export function VenueForm({ venue }: UpdateVenueProp) {
               value={city}
               onChange={(e) => setCity(e.target.value)}
               className="rounded-lg w-full bg-white border border-border p-2 focus:border-primary focus:outline-none shadow-md"
+              autoComplete="off"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -165,6 +167,7 @@ export function VenueForm({ venue }: UpdateVenueProp) {
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               className="rounded-lg w-full bg-white border border-border p-2 focus:border-primary focus:outline-none shadow-md"
+              autoComplete="off"
             />
           </div>
         </fieldset>
