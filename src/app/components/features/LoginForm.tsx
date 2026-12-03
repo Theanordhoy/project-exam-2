@@ -65,6 +65,7 @@ export function LoginForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           error={errors.email}
+          autoComplete="email"
         />
         <FormField
           label="Password"
@@ -77,6 +78,7 @@ export function LoginForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           error={errors.password}
+          autoComplete="current-password"
         />
 
         {formError && (

@@ -95,6 +95,7 @@ export function RegisterForm() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           error={errors.name}
+          autoComplete="username"
         />
         <FormField
           label="Email"
@@ -107,6 +108,7 @@ export function RegisterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           error={errors.email}
+          autoComplete="email"
         />
         <FormField
           label="Password"
@@ -119,6 +121,7 @@ export function RegisterForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           error={errors.password}
+          autoComplete="new-password"
         />
 
         {formError && (
